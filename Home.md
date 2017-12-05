@@ -12,5 +12,8 @@ Some technical aspects of this application:
 ## Contents
 - [Local Setup and Development](https://github.com/bradley/node-aws-elastic-transcoder/wiki/Local-Setup-and-Development)
 - [API](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API)
-  - test
+  - [User](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API#user-1)
+  - [Session](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API#session-1)
+  - [StoryJob](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API#storyjob-1)
+  - [Story](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API#story-1)
 - [Story Upload Flow](https://github.com/bradley/node-aws-elastic-transcoder/wiki/Story-Upload-Flow)
