@@ -3,7 +3,7 @@ The following describes how our client app uploads stories to AWS, how AWS proce
 ### TL;DR
 You should read everything that follows, but from the perspective of the client app alone, here is the simplest description of the story upload flow:
 
-1. The client app sends an authenticated request to the `StoryJob#create` [endpoint](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API#storyjob), which responds with a `referenceId` and temporary security credentials so that the client app can upload to our S3 instance without storing AWS credentials itself.
+1. The client app sends an authenticated request to the `StoryJob#create` [endpoint](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API#storyjob-1), which responds with a `referenceId` and temporary security credentials so that the client app can upload to our S3 instance without storing AWS credentials itself.
 2. The client app uploads the story it has created for a set of live photos to S3 at:<br/>
 Bucket: `appName-input` <br/>
 Filename: `<referenceId>.<extension>`  
@@ -14,7 +14,7 @@ Filename: `<referenceId>.<extension>`
 
 Following the selection or creation of Story media (a video file) on the client device, the client app will initialize sending the Story media to the server.  
 
-To do so, the client app should first make a request to our `StoryJob#create` [endpoint](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API#storyjob). Doing so will create a `StoryJob` model in our database for the user the JWT token passed with the request references. **Please note this detail**: *Any time you hit the `StoryJob#create` [endpoint](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API#storyjob) the server will create a new `StoryJob` for the user. You don't want to spam this*.
+To do so, the client app should first make a request to our `StoryJob#create` [endpoint](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API#storyjob-1). Doing so will create a `StoryJob` model in our database for the user the JWT token passed with the request references. **Please note this detail**: *Any time you hit the `StoryJob#create` [endpoint](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API#storyjob-1) the server will create a new `StoryJob` for the user. You don't want to spam this*.
 
 After creating a new `StoryJob` for the user, the server will respond by passing down a `referenceId` in addition to temporary AWS security credentials that will allow files to be added to the environment's input bucket. The reference id will be used for the following:    
 
@@ -31,7 +31,7 @@ After retrieving a `referenceId` and AWS security credentials for a new `StoryJo
 Bucket: `appName-input` <br/>
 Filename: `<referenceId>.<extension>`
 
-And include the `accessKeyId`, `secretAccessKey`, and `sessionToken` returned  with the original request for a new `StoryJob` under `aws.credentials` in the payload. See [endpoint](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API#storyjob) documentation for details.
+And include the `accessKeyId`, `secretAccessKey`, and `sessionToken` returned  with the original request for a new `StoryJob` under `aws.credentials` in the payload. See [endpoint](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API#storyjob-1) documentation for details.
 
 Additionally, when posting to S3 the app should also send metadata required to properly transcode and move the source file. This information is as follows:
 
