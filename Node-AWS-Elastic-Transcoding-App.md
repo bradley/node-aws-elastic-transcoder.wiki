@@ -9,5 +9,5 @@ Some technical aspects of this application:
 - JWT based user authentication for API use (using Passport)
 - Postgres database (using Sequelize as ORM)
 
-### Contents
+## Contents
 
