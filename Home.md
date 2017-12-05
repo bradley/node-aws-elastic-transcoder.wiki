@@ -10,3 +10,4 @@ Some technical aspects of this application:
 - Postgres database (using Sequelize as ORM)
 
 ## Contents
+- [Local Setup and Development](https://github.com/bradley/node-aws-elastic-transcoder/wiki/Local-Setup-and-Development)
