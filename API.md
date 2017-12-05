@@ -256,10 +256,7 @@ Creating a new StoryJob
     $.ajax({  
         url: "/api/v1/story_jobs",   
         type: "post",
-        data: { 
-            "username": "yakamoto", 
-            "password": "godmode"
-        },
+        data: { },
         headers: {"Authorization": "JWT " + authToken}
     });
     ```
