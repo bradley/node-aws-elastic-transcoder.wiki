@@ -3,7 +3,7 @@ The following describes how our client app uploads stories to AWS, how AWS proce
 ### TL;DR
 You should read everything that follows, but from the perspective of the client app alone, here is the simplest description of the story upload flow:
 
-1. The client app sends an authenticated request to the `StoryJob#create` [endpoint](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API#storyjob), which responds with a `referenceId` and temporary security credentials so that the client app can upload to our S3 instance without storing S3 credentials itself.
+1. The client app sends an authenticated request to the `StoryJob#create` [endpoint](https://github.com/bradley/node-aws-elastic-transcoder/wiki/API#storyjob), which responds with a `referenceId` and temporary security credentials so that the client app can upload to our S3 instance without storing AWS credentials itself.
 2. The client app uploads the story it has created for a set of live photos to S3 at:<br/>
 Bucket: `appName-input` <br/>
 Filename: `<referenceId>.<extension>`  
