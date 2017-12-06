@@ -14,7 +14,7 @@ Output Bucket Name: appName-output
 #### Access Control
 Files within the bucket `appName-output` are publicly available individually, but the bucket itself, as a directory, is not publicly traversable. The way this is achieved is as follows:
 1. The Bucket has a configured "Access Control List" that specifically allows only our admins to access the bucket at its root level:
-![appName output access control list](https://github.com/bradley/node-aws-elastic-transcoder/blob/documentation/images/output_access_controlt.png)
+![appName output access control list](https://github.com/bradley/node-aws-elastic-transcoder/blob/documentation/images/output_access_control.png)
 
 2. The Bucket has a configured "Bucket Policy" that grants "GetObject" permission to all users, authenticated or otherwise, to all _files_ within the bucket:
 ![appName output bucket policy](https://github.com/bradley/node-aws-elastic-transcoder/blob/documentation/images/output_bucket_policy.png)
